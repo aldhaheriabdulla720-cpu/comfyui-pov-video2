@@ -2,17 +2,11 @@ FROM comfyanonymous/comfyui:latest
 
 WORKDIR /workspace
 
-# Copy your workflow into the container
+# (Optional) copy example workflow so it's available in the container
 COPY wan_pov_video.json /workspace/wan_pov_video.json
-
-# Install RunPod SDK
-RUN pip install runpod
 
 # Expose ComfyUI port
 EXPOSE 8188
 
-# Add handler
-COPY handler.py /workspace/handler.py
-
-# Run worker instead of plain ComfyUI
-CMD ["python", "handler.py"]
+# Start ComfyUI normally (web UI + API)
+CMD ["python", "main.py", "--listen", "0.0.0.0", "--port", "8188"]
